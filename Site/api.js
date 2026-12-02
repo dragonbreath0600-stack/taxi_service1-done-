@@ -13,13 +13,13 @@ function toast(text) {
 }
 
 function logout() {
-  localStorage.removeItem("token");
+  sessionStorage.removeItem("token");
   location.replace("index.html");
 }
 
 async function api(path, method = "GET", body, auth = true) {
   const headers = { "Content-Type": "application/json" };
-  if (auth) headers.Authorization = "Bearer " + localStorage.getItem("token");
+  if (auth) headers.Authorization = "Bearer " + sessionStorage.getItem("token");
   const response = await fetch(path, {
     method,
     headers,
@@ -45,7 +45,7 @@ async function startPage(role, handlers, reload) {
   if (me.role !== role) return openPage(me.role);
   document.getElementById("username").textContent = me.username;
   await reload();
-  const source = new EventSource("/api/events?token=" + localStorage.getItem("token"));
+  const source = new EventSource("/api/events?token=" + sessionStorage.getItem("token"));
   source.onopen = reload;
   source.onerror = () => api("/api/me").catch(() => {});
   for (const name in handlers) {

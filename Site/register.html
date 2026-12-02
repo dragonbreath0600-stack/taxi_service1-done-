@@ -27,7 +27,7 @@
           password: loginPassword.value,
           role: document.querySelector("input[name=role]:checked").value,
         }, false);
-        localStorage.setItem("token", data.access_token);
+        sessionStorage.setItem("token", data.access_token);
         openPage(data.role);
       } catch (err) {
         document.getElementById("error").textContent = err.message;
